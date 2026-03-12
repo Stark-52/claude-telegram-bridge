@@ -1,0 +1,15 @@
+[Unit]
+Description=Claude Telegram Bridge
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/path/to/claude-telegram-bridge
+ExecStart=/usr/bin/python3 bridge.py
+Restart=always
+RestartSec=10
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=multi-user.target
